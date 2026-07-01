@@ -1,9 +1,10 @@
 package Mat_NoodlesSLR;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class Pedido {
+public class Pedido implements Serializable{
 
     private Cliente cliente;
     private String medioVenta;
@@ -91,6 +92,7 @@ public class Pedido {
         productos.add(producto);
 
     }
+    
 
     public double calcularTotal() {
 

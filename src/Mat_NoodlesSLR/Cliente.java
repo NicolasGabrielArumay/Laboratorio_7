@@ -1,15 +1,17 @@
 
 package Mat_NoodlesSLR;
 
+import java.io.Serializable;
 import java.util.Scanner;
 
-public class Cliente{
+public class Cliente implements Serializable{
 
     private String nombre;
     private String apellido;
     private String mail;
     private String telefono;
     private String direccion;
+    
 
     public Cliente() {
     }
@@ -115,4 +117,6 @@ public class Cliente{
         System.out.println("Direccion:");
         setDireccion(sc.nextLine());
     }
+    
+    
 }
