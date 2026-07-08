@@ -56,10 +56,10 @@ public class Pedido implements Serializable{
     
     @Override
     public String toString() {
-        return "Cliente: " + cliente +
+        return  cliente +
                 "\nMedio de venta: " + medioVenta +
-                "\nProducto: " + productos +
-                "\nTotal: $" + total;
+                "\nProducto: " + productos +  
+                "\nTotal: $" + calcularTotal();
     }
 
     public void pedirMedioVenta() {
@@ -92,7 +92,11 @@ public class Pedido implements Serializable{
         productos.add(producto);
 
     }
+    public void agregarPedido (ArrayList<Pedido> pedidos, Pedido pedido){
     
+        pedidos.add(pedido );
+    
+    }
 
     public double calcularTotal() {
 
@@ -106,7 +110,7 @@ public class Pedido implements Serializable{
                     total += p.getCantidad() * 500;
                     break;
 
-                case ÑOQUIS:
+                case NOQUIS:
                     total += p.getCantidad() * 700;
                     break;
 
