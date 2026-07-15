@@ -2,8 +2,9 @@
 package Mat_NoodlesSLR;
 
 import java.util.Scanner;
+import java.io.Serializable;
 
-public class Producto{
+public class Producto implements Serializable{
 
     private TipoPasta tipo;
     private double cantidad;

@@ -1,7 +1,7 @@
 package Mat_NoodlesSLR;
 
 import java.util.InputMismatchException;
-import java.util.Scanner; 
+import java.util.Scanner;
 
 public class Main {
 
@@ -36,7 +36,7 @@ public class Main {
                            System.out.println("Desea agregar otro producto? (S/N)");
                            seguir = sc.next().toUpperCase().charAt(0);
                        }
-                       pedido.setTotal(pedido.calcularTotal());
+                       
                        sistema.agregarPedido(pedido);
                        break;
 
@@ -51,7 +51,7 @@ public class Main {
                        } else {
                            System.out.println("Pedido inexistente.");
                        }
-
+                       break;
                    case 3:
 
                        sistema.listarPedido();
@@ -75,12 +75,17 @@ public class Main {
                    case 7:
                        sistema.recuperarPedidos();
                        break;
+                   case 8:
+                       System.out.println("Gracias por utilizar MAT-NOODLES SRL.");
+                       break;
+
                    default:
                        System.out.println("Opción inválida.");
                }
 
            }catch (InputMismatchException ime) { 
                 System.out.println("Tipo de dato incorrecto");
+                sc.nextLine();
                 
            }catch (PedidoInvalidoException e) { 
                System.out.println(e.getMessage()); 
