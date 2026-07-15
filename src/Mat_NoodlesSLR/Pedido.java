@@ -7,17 +7,20 @@ import java.util.Scanner;
 public class Pedido implements Serializable{
 
     private Cliente cliente;
-    private String medioVenta;
+    private MedioVenta medioventa;
     private ArrayList<Producto> productos;
     private double total;
+    private int numeroPedido;
+    private static int contador = 1000;
 
     public Pedido() {
         productos = new ArrayList<>();
+        numeroPedido = contador++;
     }
 
-    public Pedido(Cliente cliente, String medioVenta, ArrayList productos, double total) {
+    public Pedido(Cliente cliente, MedioVenta medioVenta, ArrayList productos, double total) {
         this.cliente = cliente;
-        this.medioVenta = medioVenta;
+        this.medioventa = medioVenta;
         this.productos = productos;
         this.total = total;
     }
@@ -30,12 +33,12 @@ public class Pedido implements Serializable{
         this.cliente = cliente;
     }
 
-    public String getMedioVenta() {
-        return medioVenta;
+    public MedioVenta getMedioventa() {
+        return medioventa;
     }
 
-    public void setMedioVenta(String medioVenta) {
-        this.medioVenta = medioVenta;
+    public void setMedioventa(MedioVenta medioventa) {
+        this.medioventa = medioventa;
     }
 
     public ArrayList<Producto> getProductos() {
@@ -53,13 +56,24 @@ public class Pedido implements Serializable{
     public void setTotal(double total) {
         this.total = total;
     }
+
+    public int getNumeroPedido() {
+        return numeroPedido;
+    }
+
+    public void setNumeroPedido(int numeroPedido) {
+        this.numeroPedido = numeroPedido;
+    }
     
     @Override
     public String toString() {
-        return "Cliente: " + cliente +
-                "\nMedio de venta: " + medioVenta +
-                "\nProducto: " + productos +
-                "\nTotal: $" + total;
+
+        return "Pedido: " + numeroPedido
+                + "\n" + cliente
+                + "\nMedio de venta: " + medioventa
+                + "\nProductos: " + productos
+                + "\nTotal: $" + calcularTotal();
+
     }
 
     public void pedirMedioVenta() {
@@ -74,13 +88,13 @@ public class Pedido implements Serializable{
 
         switch (opcion) {
             case 1:
-                medioVenta = "Telefono";
+                medioventa = MedioVenta.TELEFONO;
                 break;
             case 2:
-                medioVenta = "Web";
+                medioventa = MedioVenta.WEB;
                 break;
             case 3:
-                medioVenta = "Redes Sociales";
+                medioventa = MedioVenta.REDES_SOCIALES;
                 break;
             default:
                 throw new IllegalArgumentException("Medio de venta invalido");
@@ -92,7 +106,6 @@ public class Pedido implements Serializable{
         productos.add(producto);
 
     }
-    
 
     public double calcularTotal() {
 
@@ -106,7 +119,7 @@ public class Pedido implements Serializable{
                     total += p.getCantidad() * 500;
                     break;
 
-                case ÑOQUIS:
+                case NOQUIS:
                     total += p.getCantidad() * 700;
                     break;
 
@@ -117,6 +130,9 @@ public class Pedido implements Serializable{
                 case AGNOLOTIS:
                     total += p.getCantidad() * 1800;
                     break;
+                default:
+                    throw new AssertionError(p.getTipo().name());
+
             }
         }
 
@@ -126,7 +142,7 @@ public class Pedido implements Serializable{
 
         System.out.println("===== RESUMEN =====");
         System.out.println(cliente);
-        System.out.println("Medio de venta: " + medioVenta);
+        System.out.println("Medio de venta: " + medioventa);
 
         for (Producto p : productos) {
             System.out.println(p);

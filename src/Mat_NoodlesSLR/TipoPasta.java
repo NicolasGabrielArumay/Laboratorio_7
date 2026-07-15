@@ -5,7 +5,7 @@ public enum TipoPasta {
 
     FIDEOS_AL_HUEVO,
     RAVIOLES,
-    ÑOQUIS,
+    NOQUIS,
     AGNOLOTIS;
 
 }

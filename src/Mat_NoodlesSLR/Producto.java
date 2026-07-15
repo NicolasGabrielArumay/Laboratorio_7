@@ -2,8 +2,9 @@
 package Mat_NoodlesSLR;
 
 import java.util.Scanner;
+import java.io.Serializable;
 
-public class Producto{
+public class Producto implements Serializable{
 
     private TipoPasta tipo;
     private double cantidad;
@@ -67,7 +68,7 @@ public class Producto{
                 tipo = TipoPasta.RAVIOLES;
                 break;
             case 3:
-                tipo = TipoPasta.ÑOQUIS;
+                tipo = TipoPasta.NOQUIS;
                 break;
             case 4:
                 tipo = TipoPasta.AGNOLOTIS;
@@ -83,7 +84,9 @@ public class Producto{
             cantidad = scd.nextDouble();
 
             if (cantidad <= 0) {
+                this.cantidad = 0;
                 throw new PedidoInvalidoException("Cantidad de cajas invalida");
+                
             }
         } else {
 
@@ -91,7 +94,9 @@ public class Producto{
             cantidad = scd.nextDouble();
 
             if (cantidad <= 0 || cantidad > 10) {
+                this.cantidad = 0;
                 throw new PedidoInvalidoException("Kg invalidos");
+                
             }
         }
     }
